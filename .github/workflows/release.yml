@@ -105,7 +105,7 @@ jobs:
 
       - name: Nightly tag
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
         if: startsWith(github.ref, 'refs/tags/droidian') != true
         run: |
           gh release delete nightly --yes | true
@@ -129,6 +129,8 @@ jobs:
       - name: Create stable release (drafted)
         id: create_release
         if: startsWith(github.ref, 'refs/tags/droidian')
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
         uses: softprops/action-gh-release@v2.2.2
         with:
           files: droidian-out/SHA256SUMS
@@ -139,6 +141,8 @@ jobs:
       - name: Create nightly release
         id: create_nightly
         if: startsWith(github.ref, 'refs/tags/droidian') != true
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
         uses: softprops/action-gh-release@v2.2.2
         with:
           files: droidian-out/SHA256SUMS
@@ -169,6 +173,8 @@ jobs:
       - name: Create stable release (drafted)
         id: create_release
         if: startsWith(github.ref, 'refs/tags/droidian')
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
         uses: softprops/action-gh-release@v2.2.2
         with:
           files: droidian-out/*
@@ -179,6 +185,8 @@ jobs:
       - name: Create nightly release
         id: create_nightly
         if: startsWith(github.ref, 'refs/tags/droidian') != true
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
         uses: softprops/action-gh-release@v2.2.2
         with:
           files: droidian-out/*
