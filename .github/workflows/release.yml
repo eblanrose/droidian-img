@@ -29,8 +29,8 @@ jobs:
 
     strategy:
       fail-fast: true
-    matrix:
-      config: ${{ fromJson(needs.once.outputs.matrix) }}
+      matrix:
+        config: ${{ fromJson(needs.once.outputs.matrix) }}
 
     name: ${{ matrix.config.job_name }}
 
@@ -154,8 +154,8 @@ jobs:
 
     strategy:
       fail-fast: false
-    matrix:
-      config: ${{ fromJson(needs.once.outputs.matrix) }}
+      matrix:
+        config: ${{ fromJson(needs.once.outputs.matrix) }}
 
     name: Publish ${{ matrix.config.job_name }}
 
