@@ -1,4 +1,3 @@
-
 .oneplus_oneplus3_packages:
   packages: &oneplus_oneplus3_packages
     - adaptation-droidian-oneplus3
@@ -14,15 +13,6 @@ oneplus-oneplus3:
 
   packages: *oneplus_oneplus3_packages
 
-# oneplus-oneplus3-cutie:
-#   type: image
-#   arch: arm64
-#   edition: cutie
-#   variant: phone
-#   apilevel: 28
-
-#   packages: *oneplus_oneplus3_packages
-
 # OnePlus 3/3T rootfs images
 oneplus-oneplus3-rootfs:
   type: rootfs
@@ -32,13 +22,3 @@ oneplus-oneplus3-rootfs:
   apilevel: 28
 
   packages: *oneplus_oneplus3_packages
-
-
-# oneplus-oneplus3-cutie-rootfs:
-#   type: rootfs
-#   arch: arm64
-#   edition: cutie
-#   variant: phone
-#   apilevel: 28
-
-#   packages: *oneplus_oneplus3_packages
